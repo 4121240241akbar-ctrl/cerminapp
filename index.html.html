@@ -64,9 +64,9 @@ main{padding:22px 28px 90px;max-width:1180px;width:100%}
 .kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
-.ind{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ind{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .ind:last-child{border:0}
-.ind .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+.ind .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700}
 .ind .nm{font-weight:600;font-size:13.5px}.ind .ds{font-size:11.5px;color:var(--mut)}
 .ind .sc{font-weight:700;font-size:18px}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -88,7 +88,7 @@ input[type=range]{width:100%;accent-color:#A31621}
 .up{color:#3A9D4A}.dn{color:#D93A3A}
 .lesson{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px;position:relative}
 .lesson .tag{position:absolute;top:12px;right:12px}
-.lesson .em{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.lesson .em{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
 .prog{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:#3A9D4A}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:13.5px}
 .opt:hover{border-color:#2F6DB5}
@@ -122,6 +122,41 @@ input[type=range]{width:100%;accent-color:#A31621}
 .streak span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
 .streak span.on{background:#3A9D4A;color:#fff;border-color:#3A9D4A}
 .print-only{display:none}.mobonly{display:none}
+
+/* ===== animated pictograms ===== */
+.ico{width:76%;height:76%;overflow:visible;display:block}
+.ico *{transform-box:fill-box;transform-origin:center}
+.logo .ico{width:74%;height:74%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-12deg)}84%{transform:rotate(10deg)}92%{transform:rotate(-5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes shine{0%,60%{opacity:0;transform:translate(-3px,3px)}70%{opacity:1}90%,100%{opacity:0;transform:translate(3px,-3px)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(14deg)}88%{transform:rotate(-12deg)}92%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+@keyframes draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes pulseS{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.e1{animation:bob 1.8s ease-in-out infinite}.e2{animation:bob 1.8s ease-in-out .3s infinite}.e3{animation:bob 1.8s ease-in-out .6s infinite}
+.wg{animation:wig 2.8s ease-in-out infinite;transform-origin:20% 20%!important}
+.sp1{animation:spin 6s linear infinite}
+.wv1{animation:wave 1.6s ease-out infinite}.wv2{animation:wave 1.6s ease-out .5s infinite}
+.sh{animation:shine 3.2s ease-in-out infinite}.tw{animation:twinkle 2.4s ease-in-out infinite}
+.pp{animation:pulseS 1.6s ease-in-out infinite}
+.ck path{stroke-dasharray:30;animation:draw .7s ease-out both}
+.iconbtn.has svg{animation:ring 3s ease-in-out infinite;transform-origin:50% 10%}
+.ind .ic,.lesson .em,.badgeI{transition:transform .2s}
+.ind:hover .ic,.lesson:hover .em{transform:scale(1.08) rotate(-3deg)}
+.lesson:hover .sp1{animation-duration:1.5s}
+.nav svg{transition:transform .25s}
+.nav:hover svg{transform:scale(1.15) rotate(-6deg)}
+.nav.on svg{animation:pop .4s ease-out}
+.bnav button.on svg{animation:pop .4s ease-out}
+.badge svg{width:12px;height:12px;vertical-align:-2px;margin-right:3px}
+.lockd{filter:grayscale(1);opacity:.45}
+.lockd *{animation:none!important}
+.newbadge{animation:pop .6s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:980px){
   .app{grid-template-columns:1fr}
   .side{display:none}
@@ -144,7 +179,7 @@ input[type=range]{width:100%;accent-color:#A31621}
 <body>
 <div class="app">
   <aside class="side" aria-label="Navigasi">
-    <div class="brand"><div class="logo">C</div><div><b>CERMIN</b><small>Rapor Mutu Portofolio<br>di AKSes KSEI</small></div></div>
+    <div class="brand"><div class="logo" id="sideLogo"></div><div><b>CERMIN</b><small>Rapor Mutu Portofolio<br>di AKSes KSEI</small></div></div>
     <div class="roleSw" role="tablist" aria-label="Peran">
       <button data-role="inv" class="on">Investor</button><button data-role="gi">Galeri Investasi</button>
     </div>
@@ -174,6 +209,41 @@ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 print:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg>'
 };
 
+
+/* ================= PICTOGRAMS ================= */
+const W='stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const ICO={
+ K:`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+   <ellipse class="e1" cx="7.6" cy="9.4" rx="2.1" ry="2.7" fill="#fff"/>
+   <ellipse class="e2" cx="12" cy="8.2" rx="2.1" ry="2.7" fill="#FFE7B3"/>
+   <ellipse class="e3" cx="16.4" cy="9.4" rx="2.1" ry="2.7" fill="#fff"/>
+   <path d="M2.8 11.5h18.4l-2.1 8.3a1.5 1.5 0 01-1.5 1.2H6.4a1.5 1.5 0 01-1.5-1.2z" fill="rgba(255,255,255,.28)" ${W}/>
+   <path d="M7.5 14.5v3.5M12 14.5v3.5M16.5 14.5v3.5" ${W} stroke-width="1.3"/></svg>`,
+ N:`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g class="wg">
+   <path d="M3 4h8.2l9.6 9.6a1.6 1.6 0 010 2.3l-5 5a1.6 1.6 0 01-2.3 0L3.9 11.3V4z" fill="rgba(255,255,255,.25)" ${W}/>
+   <circle cx="7.6" cy="8.3" r="1.4" fill="#fff"/>
+   <path d="M14.3 11.2v3.4" ${W} stroke-width="2.2"/><circle cx="14.3" cy="17.2" r="1.1" fill="#fff"/></g></svg>`,
+ P:`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g class="sp1">
+   <path d="M20 12a8 8 0 01-13.7 5.6" ${W} stroke-width="2"/><path d="M4 12a8 8 0 0113.7-5.6" ${W} stroke-width="2"/>
+   <path d="M17.9 2.6l-.1 4.1-4.1-.1" ${W} stroke-width="2"/><path d="M6.1 21.4l.1-4.1 4.1.1" ${W} stroke-width="2"/></g>
+   <text x="12" y="15.2" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Poppins,sans-serif">Rp</text></svg>`,
+ W:`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M3 9.5v5h3.2l7.3 4.6V4.9L6.2 9.5z" fill="rgba(255,255,255,.3)" ${W}/>
+   <path d="M7 14.6l1.3 5" ${W}/>
+   <path class="wv1" d="M16.5 9a4 4 0 010 6" ${W}/><path class="wv2" d="M18.8 6.6a7.5 7.5 0 010 10.8" ${W}/></svg>`,
+ C:`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+   <ellipse cx="12" cy="10" rx="6.3" ry="7.6" fill="rgba(255,255,255,.22)" ${W}/>
+   <path d="M12 17.6V21.5M8.5 21.5h7" ${W}/>
+   <path class="sh" d="M8.6 9.2l3.5-3.6M9.8 12l4.8-4.9" ${W} stroke-width="1.5"/>
+   <path class="tw" d="M19.6 3.2v2.6M18.3 4.5h2.6" ${W} stroke-width="1.4"/></svg>`
+};
+function ico(id){return ICO[id]||''}
+const CATI={
+ Hijau:'<svg viewBox="0 0 24 24" class="ck"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ Kuning:'<svg viewBox="0 0 24 24"><g class="pp"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></g></svg>',
+ Merah:'<svg viewBox="0 0 24 24"><g class="wg"><path d="M12 3l10 18H2z" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M12 10v5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.3" fill="#fff"/></g></svg>'
+};
+function catBadge(v){const c=cat(v);return `<span class="badge ${c.b}">${CATI[c.k]}${c.k}</span>`}
 /* ================= STORAGE ================= */
 const KEY='cermin-v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
@@ -313,7 +383,7 @@ const LESSONS=[
    'Buat aturan pribadi, misalnya hanya bertransaksi saat rencana investasi berubah, bukan saat harga sedang ramai.'],
   q:[{q:'Transaksi Rp360 juta pada portofolio Rp100 juta berarti perputaran…',o:['0,36×','3,6×','36×'],a:1},
      {q:'Batas atas perputaran yang dipakai skor P CERMIN adalah…',o:['1×','4×','10×'],a:1}]},
- {id:'W',t:'Kenali ajakan pompom dan investasi ilegal',c:'#7A1520',ic:'!',min:4,cards:[
+ {id:'W',t:'Kenali ajakan pompom dan investasi ilegal',c:'#7A1520',ic:'W',min:4,cards:[
    'Ciri umum ajakan berbahaya adalah janji untung pasti, desakan membeli cepat, grup tertutup berbayar, dan pihak yang tidak terdaftar di OJK.',
    'OJK pernah mendenda pegiat media sosial atas manipulasi harga saham melalui unggahan. Popularitas akun bukan jaminan kebenaran.',
    'Laporkan dugaan investasi ilegal ke Kontak OJK 157 dan cek legalitas penawaran melalui kanal resmi OJK.'],
@@ -343,7 +413,7 @@ function topbar(title,sub){
    ${S.role==='inv'?`<span class="chip">SID ••••${'4144'} · ${esc(PRESETS[S.profile]?PRESETS[S.profile].name.split(' · ')[0]:'Portofolio kustom')}</span>`:'<span class="chip">GI BEI · Kampus Contoh</span>'}
    <select id="roleSel" class="search mobonly" style="min-width:0" aria-label="Peran"><option value="inv" ${S.role==='inv'?'selected':''}>Investor</option><option value="gi" ${S.role==='gi'?'selected':''}>Galeri Investasi</option></select>
    <button class="iconbtn" id="darkBtn" title="Mode gelap" aria-label="Mode gelap">${I.moon}</button>
-   <button class="iconbtn" id="bellBtn" title="Notifikasi" aria-label="Notifikasi">${I.bell}${unread?'<span class="dot"></span>':''}</button></div>`;
+   <button class="iconbtn ${unread?'has':''}" id="bellBtn" title="Notifikasi" aria-label="Notifikasi">${I.bell}${unread?'<span class="dot"></span>':''}</button></div>`;
 }
 
 function vHome(){
@@ -353,19 +423,19 @@ function vHome(){
   return topbar('Halo, Investor Muda','Rapor CERMIN triwulan berjalan · diperbarui otomatis dari data C-BEST')+
   `<div class="sim-banner">Mode purwarupa. Angka dihitung dari portofolio contoh yang bisa kamu ubah sendiri. Ambang hijau ≥70, kuning 40 sampai 69,9, merah &lt;40 masih simulasi dan akan dikalibrasi dengan kuartil data uji coba 2027.</div>
   <div class="grid g21">
-   <div class="card"><div class="hdr"><h3>Rapor Triwulan Ini</h3><div class="sp"></div><span class="badge ${c.b}">${c.k}</span></div>
+   <div class="card"><div class="hdr"><h3>Rapor Triwulan Ini</h3><div class="sp"></div>${catBadge(r.imp)}</div>
     <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
      <div>${gauge(r.imp)}</div>
-     <div style="flex:1;min-width:220px">${ind.map(([k,n,d,v,col])=>`<div class="ind"><div class="ic" style="background:${col}">${k}</div><div><div class="nm">${n}</div><div class="ds">${d}</div><div class="bar" style="margin-top:5px"><i style="width:${v}%;background:${cat(v).c}"></i></div></div><div class="sc" style="color:${cat(v).c}">${f1(v)}</div></div>`).join('')}</div>
+     <div style="flex:1;min-width:220px">${ind.map(([k,n,d,v,col])=>`<div class="ind"><div class="ic" style="background:${col}" title="${n}">${ico(k)}</div><div><div class="nm">${n}</div><div class="ds">${d}</div><div class="bar" style="margin-top:5px"><i style="width:${v}%;background:${cat(v).c}"></i></div></div><div class="sc" style="color:${cat(v).c}">${f1(v)}</div></div>`).join('')}</div>
     </div>
     <div class="rowflex" style="margin-top:12px"><span class="small muted">Dibanding rapor ${last?last.q:'-'}: <b class="${delta>=0?'up':'dn'}">${delta>=0?'▲':'▼'} ${f1(Math.abs(delta))} poin</b></span><div style="flex:1"></div>
      <button class="btn ghost sm" id="shareBtn">${I.print} Cetak rapor</button><button class="btn sm" id="saveQ">Simpan sebagai rapor triwulan</button></div>
    </div>
    <div class="grid">
     <div class="card"><h3>Langkah berikutnya</h3><p class="hint">Saran dihitung ulang dari portofoliomu. Ketuk untuk mencoba di simulasi.</p>
-     ${sg.length?sg.slice(0,3).map((s,i)=>`<div class="sugg"><div><div style="font-weight:600;font-size:13px">${esc(s.t)}</div><div class="small muted">${esc(s.d)}</div></div><div class="d up">+${f1(s.delta)}</div></div>`).join('')+`<button class="btn red sm" onclick="go('sim')">Buka simulasi</button>`:'<div class="empty">Portofoliomu sudah seimbang. Pertahankan kebiasaan baik ini.</div>'}
+     ${sg.length?sg.slice(0,3).map((s,i)=>`<div class="sugg"><span style="width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:${{K:'#15305C',N:'#A31621',P:'#2F6DB5',W:'#7A1520'}[s.key]}">${ico(s.key)}</span><div><div style="font-weight:600;font-size:13px">${esc(s.t)}</div><div class="small muted">${esc(s.d)}</div></div><div class="d up">+${f1(s.delta)}</div></div>`).join('')+`<button class="btn red sm" onclick="go('sim')">Buka simulasi</button>`:'<div class="empty">Portofoliomu sudah seimbang. Pertahankan kebiasaan baik ini.</div>'}
     </div>
-    <div class="card" style="border-left:4px solid ${L.c}"><div class="hdr"><h3>Modul mikro untukmu</h3><div class="sp"></div>${S.done[L.id]?'<span class="badge b-h">Selesai</span>':`<span class="badge b-n">${L.min} menit</span>`}</div>
+    <div class="card" style="border-left:4px solid ${L.c}"><div class="hdr"><span style="width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:${{K:'#15305C',N:'#A31621',P:'#2F6DB5',W:'#7A1520'}[L.id]}">${ico(L.id)}</span><h3>Modul mikro untukmu</h3><div class="sp"></div>${S.done[L.id]?'<span class="badge b-h">Selesai</span>':`<span class="badge b-n">${L.min} menit</span>`}</div>
      <p class="small" style="margin:0 0 10px">Indikator terlemahmu adalah <b>${{K:'Konsentrasi',N:'Notasi khusus',P:'Perputaran'}[wk]}</b>. Modul “${esc(L.t)}” disarankan OJK untuk profil ini.</p>
      <button class="btn sm" onclick="openLesson('${L.id}')">${S.done[L.id]?'Ulangi modul':'Mulai belajar'}</button></div>
    </div>
@@ -418,14 +488,14 @@ function vSim(){
      <input type="range" min="0" max="${Math.max(base.total*5,1)}" step="${Math.max(base.total/100,1)}" value="${SIM.tx}" id="simTx" aria-label="Nilai transaksi"></div>
    </div>
    <div class="grid">
-    <div class="card" style="text-align:center"><div class="hdr"><h3>Hasil simulasi</h3><div class="sp"></div><span class="badge ${cat(r.imp).b}">${cat(r.imp).k}</span></div>
+    <div class="card" style="text-align:center"><div class="hdr"><h3>Hasil simulasi</h3><div class="sp"></div>${catBadge(r.imp)}</div>
      ${gauge(r.imp,200)}
      <div style="font-size:15px;font-weight:700" class="${d>=0?'up':'dn'}">${d>=0?'▲ +':'▼ '}${f1(d)} poin dari portofolio asli</div>
-     <div class="grid g3" style="margin-top:12px;gap:8px">${[['K',r.K,base.K],['N',r.N,base.N],['P',r.P,base.P]].map(([k,v,b])=>`<div style="background:var(--soft);border-radius:10px;padding:8px"><div class="small muted">${k}</div><div style="font-weight:700">${f1(v)}</div><div class="small ${v-b>=0?'up':'dn'}">${v-b>=0?'+':''}${f1(v-b)}</div></div>`).join('')}</div>
+     <div class="grid g3" style="margin-top:12px;gap:8px">${[['K',r.K,base.K],['N',r.N,base.N],['P',r.P,base.P]].map(([k,v,b])=>`<div style="background:var(--soft);border-radius:10px;padding:8px"><div style="width:28px;height:28px;margin:0 auto 2px;border-radius:8px;display:grid;place-items:center;background:${{K:'#15305C',N:'#A31621',P:'#2F6DB5'}[k]}">${ico(k)}</div><div class="small muted">${{K:'Konsentrasi',N:'Notasi',P:'Perputaran'}[k]}</div><div style="font-weight:700">${f1(v)}</div><div class="small ${v-b>=0?'up':'dn'}">${v-b>=0?'+':''}${f1(v-b)}</div></div>`).join('')}</div>
      <button class="btn okb" style="margin-top:14px;width:100%;justify-content:center" id="simApply" ${Math.abs(d)<0.05?'disabled':''}>Jadikan rencana portofolio</button>
     </div>
     <div class="card"><h3>Saran otomatis</h3><p class="hint">Satu ketuk untuk menerapkan ke simulasi</p>
-     ${sg.length?sg.map((s,i)=>`<div class="sugg"><div><div style="font-weight:600;font-size:13px">${esc(s.t)}</div><div class="small muted">${esc(s.d)}</div><button class="btn sm ghost" style="margin-top:6px" data-sg="${i}">Terapkan</button></div><div class="d up">+${f1(s.delta)}</div></div>`).join(''):'<div class="empty">Tidak ada saran tambahan.</div>'}
+     ${sg.length?sg.map((s,i)=>`<div class="sugg"><span style="width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:${{K:'#15305C',N:'#A31621',P:'#2F6DB5',W:'#7A1520'}[s.key]}">${ico(s.key)}</span><div><div style="font-weight:600;font-size:13px">${esc(s.t)}</div><div class="small muted">${esc(s.d)}</div><button class="btn sm ghost" style="margin-top:6px" data-sg="${i}">Terapkan</button></div><div class="d up">+${f1(s.delta)}</div></div>`).join(''):'<div class="empty">Tidak ada saran tambahan.</div>'}
     </div>
    </div>
   </div>`;
@@ -438,10 +508,10 @@ function vLearn(){
   `<div class="grid g3" style="margin-bottom:16px">
    <div class="card kpi"><span class="l">Total poin</span><span class="v">${S.xp} XP</span><div class="prog"><i style="width:${Math.min(100,S.xp/(LESSONS.length*30)*100)}%"></i></div></div>
    <div class="card"><span class="small muted" style="text-transform:uppercase;letter-spacing:.4px">Runtutan minggu ini</span><div class="streak" style="margin-top:8px">${days.map((d,i)=>`<span class="${S.streak[i]?'on':''}">${d[0]}</span>`).join('')}</div></div>
-   <div class="card"><span class="small muted" style="text-transform:uppercase;letter-spacing:.4px">Lencana</span><div class="rowflex" style="margin-top:8px">${LESSONS.map(l=>`<span title="${esc(l.t)}" style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:${S.done[l.id]?l.c:'var(--line)'}">${l.ic}</span>`).join('')}</div></div>
+   <div class="card"><span class="small muted" style="text-transform:uppercase;letter-spacing:.4px">Lencana</span><div class="rowflex" style="margin-top:8px">${LESSONS.map(l=>`<span title="${esc(l.t)}" style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:${S.done[l.id]?l.c:'#9AA4B6'}" class="${S.done[l.id]?'newbadge':'lockd'}">${ico(l.ic)}</span>`).join('')}</div></div>
   </div>
   <div class="grid g2">${LESSONS.map(l=>`<div class="lesson">${S.done[l.id]?'<span class="badge b-h tag">Selesai</span>':l.id===wk&&S.role==='inv'?'<span class="badge b-m tag">Disarankan</span>':''}
-    <div class="em" style="background:${l.c}">${l.ic}</div><div style="font-weight:700;font-size:15px">${esc(l.t)}</div>
+    <div class="em" style="background:${l.c}">${ico(l.ic)}</div><div style="font-weight:700;font-size:15px">${esc(l.t)}</div>
     <div class="small muted">${l.cards.length} kartu materi · ${l.q.length} kuis · ${l.min} menit · +30 XP</div>
     <div><button class="btn sm" onclick="openLesson('${l.id}')">${S.done[l.id]?'Ulangi':'Mulai'}</button></div></div>`).join('')}</div>`;
 }
@@ -454,7 +524,7 @@ function vHist(){
    ${lineChart(S.hist,S.goal)}
    <div class="legend"><span><i style="background:#3A9D4A"></i>Hijau ≥70</span><span><i style="background:#E39B17"></i>Kuning 40–69,9</span><span><i style="background:#D93A3A"></i>Merah &lt;40</span><span><i style="background:#2F6DB5"></i>Target pribadi</span></div></div>
   <div class="card"><div class="hdr"><h3>Daftar rapor</h3><div class="sp"></div><button class="btn sm" id="saveQ2">Simpan rapor berjalan (${f1(r.imp)})</button></div>
-   ${S.hist.length?`<table><thead><tr><th>Triwulan</th><th>IMP</th><th>Kategori</th><th>Perubahan</th><th></th></tr></thead><tbody>${S.hist.map((h,i)=>{const p=i?h.imp-S.hist[i-1].imp:null;const c=cat(h.imp);return `<tr><td>${h.q}</td><td><b>${f1(h.imp)}</b></td><td><span class="badge ${c.b}">${c.k}</span></td><td class="${p==null?'':p>=0?'up':'dn'}">${p==null?'–':(p>=0?'▲ ':'▼ ')+f1(Math.abs(p))}</td><td><button class="x" data-hdel="${i}" aria-label="Hapus">×</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Belum ada rapor tersimpan.</div>'}
+   ${S.hist.length?`<table><thead><tr><th>Triwulan</th><th>IMP</th><th>Kategori</th><th>Perubahan</th><th></th></tr></thead><tbody>${S.hist.map((h,i)=>{const p=i?h.imp-S.hist[i-1].imp:null;const c=cat(h.imp);return `<tr><td>${h.q}</td><td><b>${f1(h.imp)}</b></td><td>${catBadge(h.imp)}</td><td class="${p==null?'':p>=0?'up':'dn'}">${p==null?'–':(p>=0?'▲ ':'▼ ')+f1(Math.abs(p))}</td><td><button class="x" data-hdel="${i}" aria-label="Hapus">×</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Belum ada rapor tersimpan.</div>'}
   </div>`;
 }
 
@@ -472,7 +542,7 @@ function vWarn(){
   const sc=WSIGNS.reduce((a,s,i)=>a+(S.wcheck[i]?s[1]:0),0),max=WSIGNS.reduce((a,s)=>a+s[1],0);
   const lv=sc===0?{k:'Belum ada tanda',c:'#5F6672',m:'Centang tanda yang kamu temui pada ajakan investasi.'}:sc<=3?{k:'Waspada',c:'#E39B17',m:'Ada tanda yang patut dicek. Pelajari laporan keuangan dan legalitas pihaknya sebelum bertindak.'}:{k:'Bahaya tinggi',c:'#D93A3A',m:'Pola ini mirip ajakan pompom atau investasi ilegal. Jangan transfer dana. Laporkan ke Kontak OJK 157.'};
   return topbar('Cek Waspada','Periksa ajakan investasi dari media sosial sebelum ikut membeli')+
-  `<div class="grid g21"><div class="card"><h3>Apa yang kamu lihat pada ajakan itu?</h3><p class="hint">Centang semua yang sesuai</p>
+  `<div class="grid g21"><div class="card"><div class="hdr"><span style="width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:${{K:'#15305C',N:'#A31621',P:'#2F6DB5',W:'#7A1520'}['W']}">${ico('W')}</span><h3 style="margin:0">Apa yang kamu lihat pada ajakan itu?</h3></div><p class="hint">Centang semua yang sesuai</p>
    ${WSIGNS.map((s,i)=>`<label class="check ${S.wcheck[i]?'on':''}"><input type="checkbox" data-w="${i}" ${S.wcheck[i]?'checked':''}><span>${esc(s[0])}</span></label>`).join('')}
    <button class="btn ghost sm" id="wReset">Kosongkan</button></div>
    <div class="grid"><div class="card" style="text-align:center;border-top:5px solid ${lv.c}">
@@ -513,7 +583,7 @@ function vGI(){
   <div class="grid g21">
    <div class="card"><div class="hdr"><h3>Anggota perlu pendampingan</h3><div class="sp"></div><input class="search" id="giQ" placeholder="Cari SID atau prodi" value="${esc(g.q)}"></div>
     <div class="seg" id="giSeg" style="margin-bottom:8px">${['all','Merah','Kuning','Hijau'].map(k=>`<button data-f="${k}" class="${g.filter===k?'on':''}">${k==='all'?'Semua':k} ${k==='all'?'':'('+cnt[k]+')'}</button>`).join('')}</div>
-    <div style="max-height:420px;overflow:auto">${list.slice(0,60).map(x=>{const c=cat(x.imp);const i=g.m.indexOf(x);return `<div class="mem"><div><b>${x.id}</b><div class="small muted">${x.prodi} · ${x.mod}/4 modul</div></div><div><b style="color:${c.c}">${f1(x.imp)}</b></div><div class="hideM"><span class="badge ${c.b}">${c.k}</span></div><div><button class="btn sm ${x.inv?'ghost':''}" data-inv="${i}" ${x.inv?'disabled':''}>${x.inv?'Terkirim':'Undang'}</button></div></div>`}).join('')||'<div class="empty">Tidak ada anggota yang cocok.</div>'}</div>
+    <div style="max-height:420px;overflow:auto">${list.slice(0,60).map(x=>{const c=cat(x.imp);const i=g.m.indexOf(x);return `<div class="mem"><div><b>${x.id}</b><div class="small muted">${x.prodi} · ${x.mod}/4 modul</div></div><div><b style="color:${c.c}">${f1(x.imp)}</b></div><div class="hideM">${catBadge(x.imp)}</div><div><button class="btn sm ${x.inv?'ghost':''}" data-inv="${i}" ${x.inv?'disabled':''}>${x.inv?'Terkirim':'Undang'}</button></div></div>`}).join('')||'<div class="empty">Tidak ada anggota yang cocok.</div>'}</div>
     <div class="rowflex" style="margin-top:10px"><button class="btn red sm" id="invAll">Undang semua kategori merah ke kelas pendampingan</button></div>
    </div>
    <div class="grid">
@@ -550,8 +620,8 @@ function openLesson(id){
     if(step<L.cards.length){body=`<div class="small muted">Kartu ${step+1} dari ${L.cards.length}</div><p style="font-size:15px;line-height:1.7;min-height:90px">${esc(L.cards[step])}</p><div class="rowflex"><button class="btn ghost sm" id="lBack" ${step?'':'disabled'}>Kembali</button><span style="flex:1"></span><button class="btn sm" id="lNext">Lanjut</button></div>`}
     else if(step<total){const q=L.q[step-L.cards.length];body=`<div class="small muted">Kuis ${step-L.cards.length+1} dari ${L.q.length}</div><p style="font-weight:600;font-size:15px">${esc(q.q)}</p>${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}<div id="fb" class="small" style="min-height:20px;margin-top:6px"></div><div class="rowflex"><span style="flex:1"></span><button class="btn sm" id="lNext" disabled>Lanjut</button></div>`}
     else{const first=!S.done[L.id];if(first){S.done[L.id]=true;S.xp+=30;S.streak[(new Date().getDay()+6)%7]=1;S.notifs.unshift({t:'Lencana baru diraih',d:`Modul “${L.t}” selesai. +30 XP.`,r:false});persist();}
-      body=`<div style="text-align:center;padding:10px 0"><div class="em" style="width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:${L.c};display:grid;place-items:center;color:#fff;font-size:28px;font-weight:700">${L.ic}</div><h2>Modul selesai!</h2><p>Jawaban benar ${score} dari ${L.q.length}.${first?' Kamu mendapat +30 XP dan lencana baru.':''}</p><div class="rowflex" style="justify-content:center"><button class="btn ghost sm" id="lClose">Tutup</button><button class="btn red sm" id="lSim">Terapkan di Simulasi</button></div></div>`}
-    root.innerHTML=`<div class="modalBg" id="mbg"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(L.t)}"><div class="hdr"><div class="em" style="width:36px;height:36px;border-radius:10px;background:${L.c};color:#fff;display:grid;place-items:center;font-weight:700">${L.ic}</div><h2 style="font-size:17px">${esc(L.t)}</h2><div class="sp"></div><button class="x" id="lX" aria-label="Tutup">×</button></div><div class="prog" style="margin-bottom:14px"><i style="width:${Math.min(step,total)/total*100}%"></i></div>${body}</div></div>`;
+      body=`<div style="text-align:center;padding:10px 0"><div class="em" style="width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:${L.c};display:grid;place-items:center;color:#fff;font-size:28px;font-weight:700" class="newbadge">${ico(L.ic)}</div><h2>Modul selesai!</h2><p>Jawaban benar ${score} dari ${L.q.length}.${first?' Kamu mendapat +30 XP dan lencana baru.':''}</p><div class="rowflex" style="justify-content:center"><button class="btn ghost sm" id="lClose">Tutup</button><button class="btn red sm" id="lSim">Terapkan di Simulasi</button></div></div>`}
+    root.innerHTML=`<div class="modalBg" id="mbg"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(L.t)}"><div class="hdr"><div class="em" style="width:36px;height:36px;border-radius:10px;background:${L.c};color:#fff;display:grid;place-items:center;font-weight:700">${ico(L.ic)}</div><h2 style="font-size:17px">${esc(L.t)}</h2><div class="sp"></div><button class="x" id="lX" aria-label="Tutup">×</button></div><div class="prog" style="margin-bottom:14px"><i style="width:${Math.min(step,total)/total*100}%"></i></div>${body}</div></div>`;
     const close=()=>{root.innerHTML='';render()};
     document.getElementById('lX').onclick=close;
     document.getElementById('mbg').onclick=e=>{if(e.target.id==='mbg')close()};
@@ -571,8 +641,8 @@ function openLesson(id){
 function onboarding(){
   const root=document.getElementById('modalRoot');let st=0;
   const pages=[
-   ()=>`<div class="logo" style="width:52px;height:52px;font-size:24px;color:#fff;margin-bottom:12px">C</div><h2>Selamat datang di CERMIN</h2><p>CERMIN membaca kepemilikan dan transaksi efekmu di C-BEST, lalu memberi rapor mutu portofolio setiap triwulan. Rapor ini bukan rekomendasi beli atau jual, melainkan cermin atas kebiasaan investasimu.</p>
-     <div class="grid g3" style="gap:8px;margin:14px 0">${[['K','Konsentrasi','#15305C'],['N','Notasi khusus','#A31621'],['P','Perputaran','#2F6DB5']].map(([k,n,c])=>`<div style="background:var(--soft);border-radius:12px;padding:10px;text-align:center"><div style="width:32px;height:32px;margin:0 auto 4px;border-radius:9px;background:${c};color:#fff;display:grid;place-items:center;font-weight:700">${k}</div><div class="small">${n}</div></div>`).join('')}</div>`,
+   ()=>`<div class="logo" style="width:60px;height:60px;color:#fff;margin-bottom:12px">${ico('C')}</div><h2>Selamat datang di CERMIN</h2><p>CERMIN membaca kepemilikan dan transaksi efekmu di C-BEST, lalu memberi rapor mutu portofolio setiap triwulan. Rapor ini bukan rekomendasi beli atau jual, melainkan cermin atas kebiasaan investasimu.</p>
+     <div class="grid g3" style="gap:8px;margin:14px 0">${[['K','Konsentrasi','#15305C'],['N','Notasi khusus','#A31621'],['P','Perputaran','#2F6DB5']].map(([k,n,c])=>`<div style="background:var(--soft);border-radius:12px;padding:10px;text-align:center"><div style="width:32px;height:32px;margin:0 auto 4px;border-radius:9px;background:${c};color:#fff;display:grid;place-items:center;font-weight:700">${ico(k)}</div><div class="small">${n}</div></div>`).join('')}</div>`,
    ()=>`<h2>Persetujuan penggunaan data</h2><p class="small muted">Pilih data yang boleh dipakai. Kamu bisa mengubahnya kapan saja di Pengaturan.</p>
      ${[['rapor','Hitung rapor CERMIN dari data C-BEST saya',true],['gi','Bagikan kategori dan skor ke Galeri Investasi kampus',false],['ojk','Sertakan skor anonim dalam IMP agregat untuk OJK',false]].map(([k,l,d])=>`<label class="rowflex" style="padding:10px 0;border-bottom:1px dashed var(--line)"><span style="flex:1">${l}${k==='rapor'?' <span class="badge b-n">wajib untuk rapor</span>':''}</span><input type="checkbox" class="tog" data-oc="${k}" ${d?'checked':''}></label>`).join('')}`
   ];
@@ -668,6 +738,7 @@ function liveSim(el){
 }
 document.querySelectorAll('.roleSw button').forEach(b=>b.onclick=()=>{S.role=b.dataset.role;S.view=S.role==='gi'?'gi':'home';persist();render();toast(S.role==='gi'?'Masuk sebagai pengelola Galeri Investasi':'Masuk sebagai investor')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('drawer').classList.remove('open');if(document.getElementById('modalRoot').innerHTML&&S.consent){document.getElementById('modalRoot').innerHTML='';render()}}});
+document.getElementById('sideLogo').innerHTML=ico('C');
 render();
 if(!S.consent)onboarding();
 </script>
