@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERMIN · Rapor Mutu Portofolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/700.css">
+<style>
+:root{
+  --navy:#15305C;--red:#A31621;--blue:#2F6DB5;--green:#385723;--dred:#7A1520;
+  --ok:#3A9D4A;--amb:#E39B17;--bad:#D93A3A;
+  --bg:#F1F2F4;--card:#FFFFFF;--line:#DADDE3;--txt:#1F2329;--mut:#5F6672;--soft:#F7F8FA;
+  --shadow:0 1px 2px rgba(21,48,92,.06),0 6px 20px rgba(21,48,92,.06);
+}
+body.dark{--bg:#0E1626;--card:#16213A;--line:#26334F;--txt:#E8ECF3;--mut:#9AA4B6;--soft:#1B2843;--navy:#8FB2EA;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* sidebar */
+.side{background:#15305C;color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo{width:36px;height:36px;border-radius:10px;background:#A31621;display:grid;place-items:center;font-weight:700;font-size:18px}
+.brand b{font-size:18px;letter-spacing:.5px}.brand small{display:block;font-size:10.5px;opacity:.7;line-height:1.2}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#DCE4F2;background:none;border:0;text-align:left;font-size:13.5px;width:100%}
+.nav:hover{background:rgba(255,255,255,.08)}
+.nav.on{background:#fff;color:#15305C;font-weight:600}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .pill{margin-left:auto;background:#D93A3A;color:#fff;border-radius:99px;font-size:10px;padding:1px 7px}
+.side .foot{margin-top:auto;font-size:11px;opacity:.65;padding:8px}
+.roleSw{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;margin:0 4px 14px}
+.roleSw button{flex:1;border:0;background:none;color:#DCE4F2;font-size:11.5px;padding:6px 4px;border-radius:8px}
+.roleSw button.on{background:#fff;color:#15305C;font-weight:600}
+/* main */
+main{padding:22px 28px 90px;max-width:1180px;width:100%}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.top h1{font-size:22px;margin:0;color:var(--navy)}
+.top .sub{color:var(--mut);font-size:12.5px}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--mut)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;position:relative}
+.iconbtn .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#D93A3A}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g21{grid-template-columns:1.35fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.card .hint{font-size:12px;color:var(--mut);margin:0 0 12px}
+.hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hdr .sp{flex:1}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;background:#15305C;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.btn.red{background:#A31621}.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}.btn.sm{padding:6px 10px;font-size:12px}
+.btn.okb{background:#3A9D4A}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav:focus-visible,.iconbtn:focus-visible{outline:3px solid #2F6DB5;outline-offset:2px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;color:#fff}
+.b-h{background:#3A9D4A}.b-k{background:#E39B17}.b-m{background:#D93A3A}.b-n{background:#5F6672}
+.muted{color:var(--mut)}.small{font-size:12px}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .v{font-size:26px;font-weight:700;color:var(--navy);line-height:1.1}
+.kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.ind{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ind:last-child{border:0}
+.ind .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+.ind .nm{font-weight:600;font-size:13.5px}.ind .ds{font-size:11.5px;color:var(--mut)}
+.ind .sc{font-weight:700;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input[type=number],td input[type=text]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--txt)}
+.tog{appearance:none;width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:.2s;vertical-align:middle}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog:checked{background:#2F6DB5}.tog:checked::after{left:16px}
+.tog.red:checked{background:#D93A3A}
+.x{border:0;background:none;color:var(--mut);font-size:18px;line-height:1}
+.x:hover{color:#D93A3A}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--mut);padding:6px 12px;border-radius:8px;font-size:12.5px}
+.seg button.on{background:var(--card);color:var(--navy);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+input[type=range]{width:100%;accent-color:#A31621}
+.sugg{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);margin-bottom:10px}
+.sugg .d{margin-left:auto;font-weight:700;white-space:nowrap}
+.up{color:#3A9D4A}.dn{color:#D93A3A}
+.lesson{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px;position:relative}
+.lesson .tag{position:absolute;top:12px;right:12px}
+.lesson .em{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.prog{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;background:#3A9D4A}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:13.5px}
+.opt:hover{border-color:#2F6DB5}
+.opt.right{border-color:#3A9D4A;background:rgba(58,157,74,.1)}
+.opt.wrong{border-color:#D93A3A;background:rgba(217,58,58,.08)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.check input{margin-top:3px;accent-color:#A31621;width:16px;height:16px}
+.check.on{border-color:#D93A3A;background:rgba(217,58,58,.06)}
+.modalBg{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--card);color:var(--txt);border-radius:18px;max-width:560px;width:100%;padding:24px;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h2{margin:0 0 6px;color:var(--navy);font-size:20px}
+.toastW{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:#15305C;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:tin .25s;max-width:340px}
+@keyframes tin{from{transform:translateY(10px);opacity:0}}
+.drawer{position:fixed;top:0;right:0;width:360px;max-width:92vw;height:100%;background:var(--card);border-left:1px solid var(--line);z-index:45;padding:20px;overflow:auto;transform:translateX(100%);transition:.25s;box-shadow:-10px 0 30px rgba(0,0,0,.1)}
+.drawer.open{transform:none}
+.notif{padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;font-size:13px}
+.notif.unread{border-left:4px solid #A31621}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bnav{display:none}
+.sim-banner{background:repeating-linear-gradient(45deg,rgba(227,155,23,.12),rgba(227,155,23,.12) 10px,transparent 10px,transparent 20px);border:1px dashed #E39B17;border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mut);margin-bottom:14px}
+.tl{display:flex;gap:0;margin:8px 0}
+.tl div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.rowflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);min-width:200px}
+.mem{display:grid;grid-template-columns:1fr 80px 90px 110px;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.ring-label{font-size:12px;color:var(--mut)}
+.streak{display:flex;gap:6px}
+.streak span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.streak span.on{background:#3A9D4A;color:#fff;border-color:#3A9D4A}
+.print-only{display:none}.mobonly{display:none}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  main{padding:16px 14px 96px}
+  .g2,.g3,.g21{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}
+  .mobonly{display:inline-block}
+  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:40;justify-content:space-around;overflow-x:auto;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{border:0;background:none;color:var(--mut);font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px}
+  .bnav button.on{color:#A31621;font-weight:600}
+  .bnav svg{width:20px;height:20px}
+  .mem{grid-template-columns:1fr 60px 80px}.mem .hideM{display:none}
+}
+@media print{
+  .side,.bnav,.top .iconbtn,.toastW,.noprint{display:none!important}
+  .app{display:block}.card{box-shadow:none;break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Navigasi">
+    <div class="brand"><div class="logo">C</div><div><b>CERMIN</b><small>Rapor Mutu Portofolio<br>di AKSes KSEI</small></div></div>
+    <div class="roleSw" role="tablist" aria-label="Peran">
+      <button data-role="inv" class="on">Investor</button><button data-role="gi">Galeri Investasi</button>
+    </div>
+    <div id="navList"></div>
+    <div class="foot">Purwarupa gagasan esai.<br>Data dan kode efek fiktif, bukan data investor nyata.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<nav class="bnav" id="bnav" aria-label="Navigasi bawah"></nav>
+<div class="drawer" id="drawer" aria-label="Notifikasi"></div>
+<div class="toastW" id="toasts" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* ================= ICONS ================= */
+const I={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+pf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg>',
+sim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>',
+learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v6c3 2 9 2 12 0V9"/></svg>',
+hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>',
+bell:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>',
+moon:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>',
+users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/></svg>',
+print:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg>'
+};
+
+/* ================= STORAGE ================= */
+const KEY='cermin-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ================= DATA ================= */
+const PRESETS={
+ A:{name:'Profil A · Terdiversifikasi',hold:[['ALFA',12.5e6,0,1],['BETA',12.5e6,0,1],['GAMA',12.5e6,0,0],['DLTA',12.5e6,0,1],['EPSI',12.5e6,0,1],['ZETA',12.5e6,0,0],['ETAA',12.5e6,0,1],['TETA',12.5e6,0,1]],tx:30e6},
+ B:{name:'Profil B · Terpusat',hold:[['ALFA',85e6,0,1],['KAPA',15e6,1,0]],tx:120e6},
+ C:{name:'Profil C · Spekulatif',hold:[['KAPA',50e6,1,0],['LMDA',30e6,1,0],['ALFA',20e6,0,1]],tx:360e6}
+};
+function mkHold(p){return PRESETS[p].hold.map(h=>({code:h[0],val:h[1],notasi:!!h[2],syariah:!!h[3]}))}
+const QUARTERS=['TW I 2027','TW II 2027','TW III 2027','TW IV 2027','TW I 2028','TW II 2028'];
+function seedHistory(p){
+  const base={A:[88,90,92],B:[48,52,56],C:[22,25,28]}[p];
+  return base.map((v,i)=>({q:QUARTERS[i],imp:v,K:null,N:null,P:null}));
+}
+const DEFAULT=()=>({consent:null,role:'inv',view:'home',dark:false,profile:'B',hold:mkHold('B'),tx:PRESETS.B.tx,
+  hist:seedHistory('B'),xp:0,done:{},streak:[1,1,0,1,0,0,0],notifs:[
+   {t:'Rapor TW III 2027 sudah terbit',d:'Lihat skor IMP dan saran perbaikan portofolio.',r:false},
+   {t:'Modul mikro baru tersedia',d:'“Notasi khusus itu apa?” bisa diselesaikan dalam 3 menit.',r:false}],
+  wcheck:{},goal:70});
+let S=load()||DEFAULT();
+
+/* ================= ENGINE ================= */
+const PCAP=4;
+function calc(hold,tx){
+  const total=hold.reduce((a,h)=>a+Math.max(0,+h.val||0),0);
+  if(total<=0)return{total:0,HHI:1,K:0,N:0,P:0,turn:0,imp:0,notasi:0,syariah:0,w:[]};
+  const w=hold.map(h=>Math.max(0,+h.val||0)/total);
+  const HHI=w.reduce((a,x)=>a+x*x,0);
+  const notasi=hold.reduce((a,h,i)=>a+(h.notasi?w[i]:0),0);
+  const syariah=hold.reduce((a,h,i)=>a+(h.syariah?w[i]:0),0);
+  const turn=(+tx||0)/total;
+  const K=100*(1-HHI),N=100*(1-notasi),P=100*(1-Math.min(turn,PCAP)/PCAP);
+  return{total,HHI,K,N,P,turn,imp:(K+N+P)/3,notasi,syariah,w};
+}
+function cat(v){return v>=70?{k:'Hijau',c:'#3A9D4A',b:'b-h'}:v>=40?{k:'Kuning',c:'#E39B17',b:'b-k'}:{k:'Merah',c:'#D93A3A',b:'b-m'}}
+const f1=v=>(Math.round(v*10)/10).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=v=>f1(v*100)+'%';
+const rp=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+const rpj=v=>v>=1e9?'Rp'+f1(v/1e9)+' M':v>=1e6?'Rp'+f1(v/1e6)+' jt':rp(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function suggestions(hold,tx){
+  const r=calc(hold,tx),out=[];
+  if(r.total<=0)return out;
+  // 1 notasi khusus
+  hold.forEach((h,i)=>{ if(h.notasi&&r.w[i]>0){
+    const nh=hold.map((x,j)=>j===i?{...x,val:0}:x).filter(x=>x.val>0);
+    const moved=hold[i].val; // pindahkan ke efek non-notasi terkecil bobotnya
+    const others=hold.map((x,j)=>({x,j})).filter(o=>!o.x.notasi&&o.j!==i);
+    let alt;
+    if(others.length){alt=hold.map((x,j)=>j===i?{...x,val:0}:x);const per=moved/others.length;others.forEach(o=>alt[o.j]={...alt[o.j],val:alt[o.j].val+per});}
+    else alt=nh;
+    const n=calc(alt,tx);
+    out.push({t:`Alihkan ${h.code} (bernotasi khusus) ke efek tanpa notasi`,d:`Porsi notasi khusus turun dari ${pct(r.notasi)} ke ${pct(n.notasi)}.`,delta:n.imp-r.imp,key:'N',apply:()=>alt});
+  }});
+  // 2 konsentrasi
+  const mi=r.w.indexOf(Math.max(...r.w));
+  if(r.w[mi]>0.3&&hold.length>1){
+    const cap=0.3,excess=(r.w[mi]-cap)*r.total;
+    const alt=hold.map(x=>({...x}));alt[mi].val-=excess;
+    const others=alt.map((x,j)=>j).filter(j=>j!==mi&&!alt[j].notasi);
+    const tgt=others.length?others:alt.map((x,j)=>j).filter(j=>j!==mi);
+    tgt.forEach(j=>alt[j].val+=excess/tgt.length);
+    const n=calc(alt,tx);
+    out.push({t:`Batasi ${hold[mi].code} maksimal 30% portofolio`,d:`Bobot terbesar ${pct(r.w[mi])} disebar ke efek lain, HHI ${(r.HHI).toFixed(2).replace('.',',')} menjadi ${n.HHI.toFixed(2).replace('.',',')}.`,delta:n.imp-r.imp,key:'K',apply:()=>alt});
+  }
+  if(hold.filter(h=>h.val>0).length<5&&!hold.some(h=>h.code==='IDXS')){
+    const alt=hold.map(x=>({...x}));const add=r.total*0.2;
+    // ambil 20% proporsional, buat 2 efek baru
+    alt.forEach(x=>x.val=x.val*0.8);alt.push({code:'IDXS',val:add/2,notasi:false,syariah:true},{code:'OBLN',val:add/2,notasi:false,syariah:false});
+    const n=calc(alt,tx);
+    out.push({t:'Tambahkan dua efek berbeda sektor (20% portofolio)',d:'Contoh reksa dana indeks syariah dan obligasi, kode fiktif.',delta:n.imp-r.imp,key:'K',apply:()=>alt});
+  }
+  // 3 perputaran
+  if(r.turn>1){
+    const n=calc(hold,tx/2);
+    out.push({t:'Kurangi frekuensi transaksi separuhnya',d:`Perputaran turun dari ${f1(r.turn)}× ke ${f1(r.turn/2)}× nilai portofolio per triwulan.`,delta:n.imp-r.imp,key:'P',applyTx:tx/2});
+  }
+  return out.filter(o=>o.delta>0.05).sort((a,b)=>b.delta-a.delta);
+}
+
+/* ================= UI HELPERS ================= */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.getElementById('toasts').appendChild(t);setTimeout(()=>t.remove(),3200)}
+function gauge(v,size=190){
+  const c=cat(v),r=78,cx=100,cy=100,start=Math.PI*0.8,end=Math.PI*2.2,ang=start+(end-start)*Math.max(0,Math.min(100,v))/100;
+  const pt=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  const arc=(a0,a1,col,w)=>{const [x0,y0]=pt(a0),[x1,y1]=pt(a1);const large=(a1-a0)>Math.PI?1:0;return `<path d="M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`};
+  const z1=start+(end-start)*.4,z2=start+(end-start)*.7;
+  return `<svg viewBox="0 0 200 175" width="${size}" role="img" aria-label="IMP ${f1(v)}">
+   ${arc(start,z1-0.02,'rgba(217,58,58,.18)',14)}${arc(z1+0.02,z2-0.02,'rgba(227,155,23,.2)',14)}${arc(z2+0.02,end,'rgba(58,157,74,.18)',14)}
+   ${v>0.5?arc(start,ang,c.c,14):''}
+   <text x="100" y="98" text-anchor="middle" font-size="40" font-weight="700" fill="var(--navy)" font-family="Poppins">${f1(v)}</text>
+   <text x="100" y="122" text-anchor="middle" font-size="12" fill="var(--mut)" font-family="Poppins">Indeks Mutu Portofolio</text>
+   <text x="100" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="${c.c}" font-family="Poppins">${c.k.toUpperCase()}</text></svg>`;
+}
+function donut(items,size=170){
+  let a=-Math.PI/2,s='';const r=60,cx=85,cy=85;
+  const tot=items.reduce((x,i)=>x+i.v,0)||1;
+  items.forEach(it=>{const f=it.v/tot;if(f<=0)return;const a1=a+f*Math.PI*2-0.0001;
+    const [x0,y0]=[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x1,y1]=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)];
+    s+=`<path d="M${x0} ${y0} A${r} ${r} 0 ${f>.5?1:0} 1 ${x1} ${y1}" stroke="${it.c}" stroke-width="22" fill="none"><title>${esc(it.l)} ${pct(f)}</title></path>`;a=a1+0.0001});
+  return `<svg viewBox="0 0 170 170" width="${size}">${s}<text x="85" y="82" text-anchor="middle" font-size="12" fill="var(--mut)">efek</text><text x="85" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="var(--navy)">${items.filter(i=>i.v>0).length}</text></svg>`;
+}
+const PAL=['#15305C','#A31621','#2F6DB5','#385723','#E39B17','#7A1520','#5F6672','#3A9D4A','#8FB2EA','#D93A3A','#9A7B4F','#4B8F8C'];
+function lineChart(hist,goal){
+  const W=560,H=210,pl=34,pr=14,pt=14,pb=30;
+  if(!hist.length)return '<div class="empty">Belum ada rapor.</div>';
+  const n=hist.length,x=i=>pl+(n===1?(W-pl-pr)/2:(W-pl-pr)*i/(n-1)),y=v=>pt+(H-pt-pb)*(1-v/100);
+  let s=`<rect x="${pl}" y="${y(100)}" width="${W-pl-pr}" height="${y(70)-y(100)}" fill="rgba(58,157,74,.07)"/><rect x="${pl}" y="${y(70)}" width="${W-pl-pr}" height="${y(40)-y(70)}" fill="rgba(227,155,23,.07)"/><rect x="${pl}" y="${y(40)}" width="${W-pl-pr}" height="${y(0)-y(40)}" fill="rgba(217,58,58,.06)"/>`;
+  [0,40,70,100].forEach(v=>s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${v}</text>`);
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(goal)}" y2="${y(goal)}" stroke="#2F6DB5" stroke-dasharray="5 4"/><text x="${W-pr}" y="${y(goal)-5}" font-size="10" text-anchor="end" fill="#2F6DB5">target ${goal}</text>`;
+  s+=`<polyline points="${hist.map((h,i)=>x(i)+','+y(h.imp)).join(' ')}" fill="none" stroke="#15305C" stroke-width="2.5"/>`;
+  hist.forEach((h,i)=>{const c=cat(h.imp).c;s+=`<circle cx="${x(i)}" cy="${y(h.imp)}" r="5.5" fill="${c}" stroke="#fff" stroke-width="2"><title>${h.q}: ${f1(h.imp)}</title></circle><text x="${x(i)}" y="${y(h.imp)-10}" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--txt)">${f1(h.imp)}</text><text x="${x(i)}" y="${H-10}" font-size="10" text-anchor="middle" fill="var(--mut)">${h.q}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tren IMP">${s}</svg>`;
+}
+
+/* ================= LESSONS ================= */
+const LESSONS=[
+ {id:'K',t:'Jangan taruh semua telur di satu keranjang',c:'#15305C',ic:'K',min:3,cards:[
+   'Konsentrasi diukur dengan indeks Herfindahl-Hirschman (HHI), yaitu jumlah kuadrat bobot tiap efek. Semakin mendekati 1, portofoliomu semakin bergantung pada satu efek.',
+   'Contoh: 85% di satu saham dan 15% di saham lain menghasilkan HHI 0,745. Delapan saham dengan bobot sama hanya 0,125.',
+   'Diversifikasi bukan berarti membeli sebanyak mungkin, melainkan menyebar risiko ke sektor dan jenis efek yang berbeda.'],
+  q:[{q:'Portofolio mana yang HHI-nya paling rendah?',o:['Satu saham 100%','Dua saham 50% dan 50%','Lima saham masing-masing 20%'],a:2},
+     {q:'Skor Konsentrasi (K) di CERMIN dihitung sebagai…',o:['100 × HHI','100 × (1 − HHI)','HHI ÷ 100'],a:1}]},
+ {id:'N',t:'Notasi khusus itu apa?',c:'#A31621',ic:'N',min:3,cards:[
+   'Bursa memberi notasi khusus pada saham dengan kondisi tertentu, misalnya ekuitas negatif, laporan keuangan terlambat, atau likuiditas rendah.',
+   'Saham bernotasi khusus bisa diperdagangkan dengan mekanisme berbeda dan lebih rentan terhadap pergerakan harga yang tidak wajar.',
+   'Cek kode notasi di laman emiten sebelum membeli. CERMIN menghitung porsi nilai portofoliomu yang berada di saham semacam ini.'],
+  q:[{q:'Apa yang sebaiknya dilakukan sebelum membeli saham yang ramai dibicarakan?',o:['Langsung beli sebelum naik','Cek notasi khusus dan laporan keuangannya','Ikuti jumlah like unggahan'],a:1},
+     {q:'Jika 80% portofolio berada di saham bernotasi khusus, skor N menjadi…',o:['80','20','100'],a:1}]},
+ {id:'P',t:'Overtrading menggerus imbal hasil',c:'#2F6DB5',ic:'P',min:3,cards:[
+   'Perputaran adalah nilai transaksi dalam satu triwulan dibagi nilai rata-rata portofolio. Angka 4 berarti seluruh portofolio berganti empat kali.',
+   'Setiap transaksi memakan biaya broker dan pajak. Studi SEBI menemukan sekitar 9 dari 10 trader individu derivatif ekuitas merugi.',
+   'Buat aturan pribadi, misalnya hanya bertransaksi saat rencana investasi berubah, bukan saat harga sedang ramai.'],
+  q:[{q:'Transaksi Rp360 juta pada portofolio Rp100 juta berarti perputaran…',o:['0,36×','3,6×','36×'],a:1},
+     {q:'Batas atas perputaran yang dipakai skor P CERMIN adalah…',o:['1×','4×','10×'],a:1}]},
+ {id:'W',t:'Kenali ajakan pompom dan investasi ilegal',c:'#7A1520',ic:'!',min:4,cards:[
+   'Ciri umum ajakan berbahaya adalah janji untung pasti, desakan membeli cepat, grup tertutup berbayar, dan pihak yang tidak terdaftar di OJK.',
+   'OJK pernah mendenda pegiat media sosial atas manipulasi harga saham melalui unggahan. Popularitas akun bukan jaminan kebenaran.',
+   'Laporkan dugaan investasi ilegal ke Kontak OJK 157 dan cek legalitas penawaran melalui kanal resmi OJK.'],
+  q:[{q:'Manakah tanda bahaya paling kuat?',o:['Prospektus resmi tersedia','Janji keuntungan pasti 5% per minggu','Perusahaan terdaftar di OJK'],a:1},
+     {q:'Nomor layanan Kontak OJK adalah…',o:['157','112','1500'],a:0}]}
+];
+
+/* ================= VIEWS ================= */
+const NAV_INV=[['home','Beranda',I.home],['pf','Portofolio',I.pf],['sim','Simulasi',I.sim],['learn','Belajar',I.learn],['hist','Riwayat Rapor',I.hist],['warn','Cek Waspada',I.warn],['set','Pengaturan',I.set]];
+const NAV_GI=[['gi','Dasbor Galeri',I.users],['learn','Materi Pendampingan',I.learn],['set','Pengaturan',I.set]];
+
+function renderNav(){
+  const nav=S.role==='gi'?NAV_GI:NAV_INV;
+  const unread=S.notifs.filter(n=>!n.r).length;
+  const r=calc(S.hold,S.tx);
+  document.getElementById('navList').innerHTML=nav.map(([k,l,ic])=>`<button class="nav ${S.view===k?'on':''}" data-v="${k}">${ic}<span>${l}</span>${k==='learn'&&S.role==='inv'&&cat(r.imp).k==='Merah'&&!S.done[weakest(r)]?'<span class="pill">1</span>':''}</button>`).join('');
+  document.getElementById('bnav').innerHTML=nav.map(([k,l,ic])=>`<button class="${S.view===k?'on':''}" data-v="${k}">${ic}<span>${l.split(' ')[0]}</span></button>`).join('');
+  document.querySelectorAll('.roleSw button').forEach(b=>b.classList.toggle('on',b.dataset.role===S.role));
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+}
+function weakest(r){const m={K:r.K,N:r.N,P:r.P};return Object.keys(m).sort((a,b)=>m[a]-m[b])[0]}
+function go(v){S.view=v;persist();render();window.scrollTo({top:0,behavior:'smooth'})}
+
+function topbar(title,sub){
+  const unread=S.notifs.filter(n=>!n.r).length;
+  return `<div class="top"><div><h1>${title}</h1><div class="sub">${sub}</div></div><div class="sp"></div>
+   ${S.role==='inv'?`<span class="chip">SID ••••${'4144'} · ${esc(PRESETS[S.profile]?PRESETS[S.profile].name.split(' · ')[0]:'Portofolio kustom')}</span>`:'<span class="chip">GI BEI · Kampus Contoh</span>'}
+   <select id="roleSel" class="search mobonly" style="min-width:0" aria-label="Peran"><option value="inv" ${S.role==='inv'?'selected':''}>Investor</option><option value="gi" ${S.role==='gi'?'selected':''}>Galeri Investasi</option></select>
+   <button class="iconbtn" id="darkBtn" title="Mode gelap" aria-label="Mode gelap">${I.moon}</button>
+   <button class="iconbtn" id="bellBtn" title="Notifikasi" aria-label="Notifikasi">${I.bell}${unread?'<span class="dot"></span>':''}</button></div>`;
+}
+
+function vHome(){
+  const r=calc(S.hold,S.tx),c=cat(r.imp),sg=suggestions(S.hold,S.tx),wk=weakest(r),L=LESSONS.find(l=>l.id===wk);
+  const last=S.hist[S.hist.length-1];const delta=last?r.imp-last.imp:0;
+  const ind=[['K','Konsentrasi',`HHI ${r.HHI.toFixed(3).replace('.',',')}`,r.K,'#15305C'],['N','Notasi khusus',`${pct(r.notasi)} nilai portofolio`,r.N,'#A31621'],['P','Perputaran',`${f1(r.turn)}× nilai portofolio`,r.P,'#2F6DB5']];
+  return topbar('Halo, Investor Muda','Rapor CERMIN triwulan berjalan · diperbarui otomatis dari data C-BEST')+
+  `<div class="sim-banner">Mode purwarupa. Angka dihitung dari portofolio contoh yang bisa kamu ubah sendiri. Ambang hijau ≥70, kuning 40 sampai 69,9, merah &lt;40 masih simulasi dan akan dikalibrasi dengan kuartil data uji coba 2027.</div>
+  <div class="grid g21">
+   <div class="card"><div class="hdr"><h3>Rapor Triwulan Ini</h3><div class="sp"></div><span class="badge ${c.b}">${c.k}</span></div>
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+     <div>${gauge(r.imp)}</div>
+     <div style="flex:1;min-width:220px">${ind.map(([k,n,d,v,col])=>`<div class="ind"><div class="ic" style="background:${col}">${k}</div><div><div class="nm">${n}</div><div class="ds">${d}</div><div class="bar" style="margin-top:5px"><i style="width:${v}%;background:${cat(v).c}"></i></div></div><div class="sc" style="color:${cat(v).c}">${f1(v)}</div></div>`).join('')}</div>
+    </div>
+    <div class="rowflex" style="margin-top:12px"><span class="small muted">Dibanding rapor ${last?last.q:'-'}: <b class="${delta>=0?'up':'dn'}">${delta>=0?'▲':'▼'} ${f1(Math.abs(delta))} poin</b></span><div style="flex:1"></div>
+     <button class="btn ghost sm" id="shareBtn">${I.print} Cetak rapor</button><button class="btn sm" id="saveQ">Simpan sebagai rapor triwulan</button></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h3>Langkah berikutnya</h3><p class="hint">Saran dihitung ulang dari portofoliomu. Ketuk untuk mencoba di simulasi.</p>
+     ${sg.length?sg.slice(0,3).map((s,i)=>`<div class="sugg"><div><div style="font-weight:600;font-size:13px">${esc(s.t)}</div><div class="small muted">${esc(s.d)}</div></div><div class="d up">+${f1(s.delta)}</div></div>`).join('')+`<button class="btn red sm" onclick="go('sim')">Buka simulasi</button>`:'<div class="empty">Portofoliomu sudah seimbang. Pertahankan kebiasaan baik ini.</div>'}
+    </div>
+    <div class="card" style="border-left:4px solid ${L.c}"><div class="hdr"><h3>Modul mikro untukmu</h3><div class="sp"></div>${S.done[L.id]?'<span class="badge b-h">Selesai</span>':`<span class="badge b-n">${L.min} menit</span>`}</div>
+     <p class="small" style="margin:0 0 10px">Indikator terlemahmu adalah <b>${{K:'Konsentrasi',N:'Notasi khusus',P:'Perputaran'}[wk]}</b>. Modul “${esc(L.t)}” disarankan OJK untuk profil ini.</p>
+     <button class="btn sm" onclick="openLesson('${L.id}')">${S.done[L.id]?'Ulangi modul':'Mulai belajar'}</button></div>
+   </div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+   <div class="card kpi"><span class="l">Nilai portofolio</span><span class="v">${rpj(r.total)}</span><span class="small muted">${S.hold.length} efek</span></div>
+   <div class="card kpi"><span class="l">Porsi efek syariah</span><span class="v" style="color:#385723">${pct(r.syariah)}</span><div class="bar"><i style="width:${r.syariah*100}%;background:#385723"></i></div></div>
+   <div class="card kpi"><span class="l">Poin belajar</span><span class="v">${S.xp} XP</span><span class="small muted">${Object.keys(S.done).length}/${LESSONS.length} modul selesai</span></div>
+   <div class="card kpi"><span class="l">Target IMP</span><span class="v">${S.goal}</span><span class="small ${r.imp>=S.goal?'up':'dn'}">${r.imp>=S.goal?'Tercapai':'Kurang '+f1(S.goal-r.imp)+' poin'}</span></div>
+  </div>`;
+}
+
+function vPf(){
+  const r=calc(S.hold,S.tx);
+  const items=S.hold.map((h,i)=>({l:h.code,v:Math.max(0,+h.val||0),c:PAL[i%PAL.length]}));
+  return topbar('Portofolio','Data kepemilikan dan transaksi yang dibaca CERMIN dari C-BEST')+
+  `<div class="card" style="margin-bottom:16px"><div class="hdr"><h3>Pilih profil contoh</h3></div>
+   <div class="seg" id="presetSeg">${Object.keys(PRESETS).map(k=>`<button data-p="${k}" class="${S.profile===k?'on':''}">${PRESETS[k].name}</button>`).join('')}<button data-p="X" class="${S.profile==='X'?'on':''}">Kustom</button></div>
+   <p class="hint" style="margin-top:8px">Tiga profil sama dengan uji hitung di Lampiran 2 esai (IMP 93,3 · 60,2 · 30,7). Ubah angka di tabel untuk mencoba portofoliomu sendiri.</p></div>
+  <div class="grid g21">
+   <div class="card"><div class="hdr"><h3>Kepemilikan efek</h3><div class="sp"></div><button class="btn sm" id="addRow">+ Tambah efek</button></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Kode</th><th>Nilai (Rp)</th><th>Bobot</th><th title="Saham bernotasi khusus">Notasi</th><th title="Efek syariah">Syariah</th><th></th></tr></thead>
+    <tbody>${S.hold.map((h,i)=>`<tr><td style="width:90px"><input type="text" maxlength="6" value="${esc(h.code)}" data-i="${i}" data-f="code" aria-label="Kode efek"></td>
+     <td><input type="number" min="0" step="500000" value="${h.val}" data-i="${i}" data-f="val" aria-label="Nilai"></td>
+     <td class="small" style="white-space:nowrap"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${PAL[i%PAL.length]};margin-right:5px"></span>${pct(r.w[i]||0)}</td>
+     <td><input type="checkbox" class="tog red" ${h.notasi?'checked':''} data-i="${i}" data-f="notasi" aria-label="Notasi khusus"></td>
+     <td><input type="checkbox" class="tog" ${h.syariah?'checked':''} data-i="${i}" data-f="syariah" aria-label="Syariah"></td>
+     <td><button class="x" data-del="${i}" aria-label="Hapus">×</button></td></tr>`).join('')}</tbody></table></div>
+    <div style="margin-top:14px"><label class="small" for="txIn"><b>Nilai transaksi triwulan ini (beli + jual)</b></label>
+     <div class="rowflex" style="margin-top:6px"><input id="txIn" type="number" min="0" step="1000000" value="${S.tx}" style="flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--txt)"><span class="chip">Perputaran ${f1(r.turn)}×</span></div></div>
+   </div>
+   <div class="card" style="text-align:center"><h3>Komposisi</h3><p class="hint">Bobot tiap efek terhadap total</p>${donut(items,190)}
+    <div class="legend" style="justify-content:center;margin-top:8px">${items.map(i=>`<span><i style="background:${i.c}"></i>${esc(i.l)}</span>`).join('')}</div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <div style="display:flex;justify-content:space-around"><div class="kpi"><span class="l">IMP</span><span class="v" style="color:${cat(r.imp).c}">${f1(r.imp)}</span></div><div class="kpi"><span class="l">Total</span><span class="v" style="font-size:20px">${rpj(r.total)}</span></div></div>
+   </div>
+  </div>`;
+}
+
+let SIM=null;
+function vSim(){
+  if(!SIM)SIM={hold:S.hold.map(h=>({...h})),tx:S.tx};
+  const base=calc(S.hold,S.tx),r=calc(SIM.hold,SIM.tx),d=r.imp-base.imp,sg=suggestions(SIM.hold,SIM.tx);
+  return topbar('Simulasi “Bagaimana Jika”','Geser bobot dan transaksi, lihat IMP berubah seketika tanpa mengubah portofolio asli')+
+  `<div class="grid g21">
+   <div class="card"><div class="hdr"><h3>Atur ulang portofolio</h3><div class="sp"></div><button class="btn ghost sm" id="simReset">Kembalikan</button></div>
+    ${SIM.hold.map((h,i)=>`<div style="margin-bottom:12px"><div class="rowflex small"><b>${esc(h.code)}</b>${h.notasi?'<span class="badge b-m">notasi</span>':''}${h.syariah?'<span class="badge" style="background:#385723">syariah</span>':''}<span style="flex:1"></span><span>${rpj(h.val)} · ${pct(r.w[i]||0)}</span></div>
+     <input type="range" min="0" max="${Math.max(base.total,1)}" step="${Math.max(base.total/200,1)}" value="${h.val}" data-si="${i}" aria-label="Nilai ${esc(h.code)}"></div>`).join('')}
+    <div style="margin-top:4px"><div class="rowflex small"><b>Nilai transaksi triwulan</b><span style="flex:1"></span><span>${rpj(SIM.tx)} · ${f1(r.turn)}×</span></div>
+     <input type="range" min="0" max="${Math.max(base.total*5,1)}" step="${Math.max(base.total/100,1)}" value="${SIM.tx}" id="simTx" aria-label="Nilai transaksi"></div>
+   </div>
+   <div class="grid">
+    <div class="card" style="text-align:center"><div class="hdr"><h3>Hasil simulasi</h3><div class="sp"></div><span class="badge ${cat(r.imp).b}">${cat(r.imp).k}</span></div>
+     ${gauge(r.imp,200)}
+     <div style="font-size:15px;font-weight:700" class="${d>=0?'up':'dn'}">${d>=0?'▲ +':'▼ '}${f1(d)} poin dari portofolio asli</div>
+     <div class="grid g3" style="margin-top:12px;gap:8px">${[['K',r.K,base.K],['N',r.N,base.N],['P',r.P,base.P]].map(([k,v,b])=>`<div style="background:var(--soft);border-radius:10px;padding:8px"><div class="small muted">${k}</div><div style="font-weight:700">${f1(v)}</div><div class="small ${v-b>=0?'up':'dn'}">${v-b>=0?'+':''}${f1(v-b)}</div></div>`).join('')}</div>
+     <button class="btn okb" style="margin-top:14px;width:100%;justify-content:center" id="simApply" ${Math.abs(d)<0.05?'disabled':''}>Jadikan rencana portofolio</button>
+    </div>
+    <div class="card"><h3>Saran otomatis</h3><p class="hint">Satu ketuk untuk menerapkan ke simulasi</p>
+     ${sg.length?sg.map((s,i)=>`<div class="sugg"><div><div style="font-weight:600;font-size:13px">${esc(s.t)}</div><div class="small muted">${esc(s.d)}</div><button class="btn sm ghost" style="margin-top:6px" data-sg="${i}">Terapkan</button></div><div class="d up">+${f1(s.delta)}</div></div>`).join(''):'<div class="empty">Tidak ada saran tambahan.</div>'}
+    </div>
+   </div>
+  </div>`;
+}
+
+function vLearn(){
+  const r=calc(S.hold,S.tx),wk=weakest(r);
+  const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  return topbar(S.role==='gi'?'Materi Pendampingan':'Belajar','Modul mikro OJK yang dipicu oleh hasil rapor, selesai dalam hitungan menit')+
+  `<div class="grid g3" style="margin-bottom:16px">
+   <div class="card kpi"><span class="l">Total poin</span><span class="v">${S.xp} XP</span><div class="prog"><i style="width:${Math.min(100,S.xp/(LESSONS.length*30)*100)}%"></i></div></div>
+   <div class="card"><span class="small muted" style="text-transform:uppercase;letter-spacing:.4px">Runtutan minggu ini</span><div class="streak" style="margin-top:8px">${days.map((d,i)=>`<span class="${S.streak[i]?'on':''}">${d[0]}</span>`).join('')}</div></div>
+   <div class="card"><span class="small muted" style="text-transform:uppercase;letter-spacing:.4px">Lencana</span><div class="rowflex" style="margin-top:8px">${LESSONS.map(l=>`<span title="${esc(l.t)}" style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:${S.done[l.id]?l.c:'var(--line)'}">${l.ic}</span>`).join('')}</div></div>
+  </div>
+  <div class="grid g2">${LESSONS.map(l=>`<div class="lesson">${S.done[l.id]?'<span class="badge b-h tag">Selesai</span>':l.id===wk&&S.role==='inv'?'<span class="badge b-m tag">Disarankan</span>':''}
+    <div class="em" style="background:${l.c}">${l.ic}</div><div style="font-weight:700;font-size:15px">${esc(l.t)}</div>
+    <div class="small muted">${l.cards.length} kartu materi · ${l.q.length} kuis · ${l.min} menit · +30 XP</div>
+    <div><button class="btn sm" onclick="openLesson('${l.id}')">${S.done[l.id]?'Ulangi':'Mulai'}</button></div></div>`).join('')}</div>`;
+}
+
+function vHist(){
+  const r=calc(S.hold,S.tx);
+  return topbar('Riwayat Rapor','Perkembangan Indeks Mutu Portofolio per triwulan')+
+  `<div class="card" style="margin-bottom:16px"><div class="hdr"><h3>Tren IMP</h3><div class="sp"></div>
+    <label class="small muted" for="goalIn">Target</label><input id="goalIn" type="number" min="0" max="100" value="${S.goal}" style="width:70px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--txt)"></div>
+   ${lineChart(S.hist,S.goal)}
+   <div class="legend"><span><i style="background:#3A9D4A"></i>Hijau ≥70</span><span><i style="background:#E39B17"></i>Kuning 40–69,9</span><span><i style="background:#D93A3A"></i>Merah &lt;40</span><span><i style="background:#2F6DB5"></i>Target pribadi</span></div></div>
+  <div class="card"><div class="hdr"><h3>Daftar rapor</h3><div class="sp"></div><button class="btn sm" id="saveQ2">Simpan rapor berjalan (${f1(r.imp)})</button></div>
+   ${S.hist.length?`<table><thead><tr><th>Triwulan</th><th>IMP</th><th>Kategori</th><th>Perubahan</th><th></th></tr></thead><tbody>${S.hist.map((h,i)=>{const p=i?h.imp-S.hist[i-1].imp:null;const c=cat(h.imp);return `<tr><td>${h.q}</td><td><b>${f1(h.imp)}</b></td><td><span class="badge ${c.b}">${c.k}</span></td><td class="${p==null?'':p>=0?'up':'dn'}">${p==null?'–':(p>=0?'▲ ':'▼ ')+f1(Math.abs(p))}</td><td><button class="x" data-hdel="${i}" aria-label="Hapus">×</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Belum ada rapor tersimpan.</div>'}
+  </div>`;
+}
+
+const WSIGNS=[
+ ['Menjanjikan keuntungan pasti atau tetap, misalnya 5% per minggu',3],
+ ['Mendesak beli sekarang juga karena “besok sudah terbang”',2],
+ ['Mengajak masuk grup tertutup berbayar atau sinyal VIP',2],
+ ['Pihak yang menawarkan tidak terdaftar atau berizin OJK',3],
+ ['Saham yang dipromosikan bernotasi khusus atau berkapitalisasi sangat kecil',2],
+ ['Penyampai tidak mengungkap bahwa ia memegang saham tersebut atau dibayar',2],
+ ['Hanya menampilkan tangkapan layar keuntungan tanpa analisis',1],
+ ['Meminta transfer dana ke rekening pribadi, bukan RDN atas namamu',3]
+];
+function vWarn(){
+  const sc=WSIGNS.reduce((a,s,i)=>a+(S.wcheck[i]?s[1]:0),0),max=WSIGNS.reduce((a,s)=>a+s[1],0);
+  const lv=sc===0?{k:'Belum ada tanda',c:'#5F6672',m:'Centang tanda yang kamu temui pada ajakan investasi.'}:sc<=3?{k:'Waspada',c:'#E39B17',m:'Ada tanda yang patut dicek. Pelajari laporan keuangan dan legalitas pihaknya sebelum bertindak.'}:{k:'Bahaya tinggi',c:'#D93A3A',m:'Pola ini mirip ajakan pompom atau investasi ilegal. Jangan transfer dana. Laporkan ke Kontak OJK 157.'};
+  return topbar('Cek Waspada','Periksa ajakan investasi dari media sosial sebelum ikut membeli')+
+  `<div class="grid g21"><div class="card"><h3>Apa yang kamu lihat pada ajakan itu?</h3><p class="hint">Centang semua yang sesuai</p>
+   ${WSIGNS.map((s,i)=>`<label class="check ${S.wcheck[i]?'on':''}"><input type="checkbox" data-w="${i}" ${S.wcheck[i]?'checked':''}><span>${esc(s[0])}</span></label>`).join('')}
+   <button class="btn ghost sm" id="wReset">Kosongkan</button></div>
+   <div class="grid"><div class="card" style="text-align:center;border-top:5px solid ${lv.c}">
+     <div class="small muted" style="text-transform:uppercase;letter-spacing:.4px">Tingkat risiko</div>
+     <div style="font-size:28px;font-weight:700;color:${lv.c};margin:6px 0">${lv.k}</div>
+     <div class="bar" style="height:12px"><i style="width:${sc/max*100}%;background:${lv.c}"></i></div>
+     <p class="small" style="margin-top:12px">${lv.m}</p></div>
+    <div class="card"><h3>Langkah aman</h3><ol class="small" style="padding-left:18px;margin:6px 0">
+     <li>Cek apakah saham bernotasi khusus dan baca laporan keuangan terbarunya.</li>
+     <li>Cek legalitas pihak penawar melalui kanal resmi OJK.</li>
+     <li>Hitung dampaknya di menu Simulasi sebelum membeli.</li>
+     <li>Laporkan dugaan investasi ilegal ke Kontak OJK 157.</li></ol>
+     <button class="btn sm" onclick="go('sim')">Uji dampak di Simulasi</button></div></div></div>`;
+}
+
+/* Galeri Investasi view (simulated anonymized members) */
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+let GI=null;
+function giData(){
+  if(GI)return GI;const R=rng(42),m=[];
+  const prodi=['Akuntansi','Manajemen','Ekonomi Syariah','Informatika','Hukum'];
+  for(let i=0;i<120;i++){const imp=Math.max(5,Math.min(98,(R()+R()+R())/3*100+ (R()-.5)*20));m.push({id:'SID ••••'+String(1000+Math.floor(R()*9000)),imp,prodi:prodi[Math.floor(R()*prodi.length)],mod:Math.floor(R()*5),inv:false})}
+  GI={m,filter:'all',q:''};return GI;
+}
+function vGI(){
+  const g=giData();const cnt={Hijau:0,Kuning:0,Merah:0};g.m.forEach(x=>cnt[cat(x.imp).k]++);
+  const avg=g.m.reduce((a,x)=>a+x.imp,0)/g.m.length;
+  const bins=Array(10).fill(0);g.m.forEach(x=>bins[Math.min(9,Math.floor(x.imp/10))]++);const mx=Math.max(...bins);
+  let list=g.m.filter(x=>(g.filter==='all'||cat(x.imp).k===g.filter)&&(x.id+x.prodi).toLowerCase().includes(g.q.toLowerCase())).sort((a,b)=>a.imp-b.imp);
+  return topbar('Dasbor Galeri Investasi','Peta mutu portofolio anggota yang sudah memberi persetujuan, tanpa nama dan nilai rupiah')+
+  `<div class="sim-banner">Data 120 anggota di bawah adalah simulasi acak untuk purwarupa. Pada uji coba 2027, galeri hanya melihat kategori dan skor anggota yang menyetujui berbagi data sesuai Pasal 20 UU 27/2022.</div>
+  <div class="grid g4" style="margin-bottom:16px">
+   <div class="card kpi"><span class="l">Anggota terhubung</span><span class="v">${g.m.length}</span></div>
+   <div class="card kpi"><span class="l">Rata-rata IMP</span><span class="v" style="color:${cat(avg).c}">${f1(avg)}</span></div>
+   <div class="card kpi"><span class="l">Kategori merah</span><span class="v" style="color:#D93A3A">${cnt.Merah}</span><span class="small muted">${pct(cnt.Merah/g.m.length)} anggota</span></div>
+   <div class="card kpi"><span class="l">Undangan terkirim</span><span class="v">${g.m.filter(x=>x.inv).length}</span></div>
+  </div>
+  <div class="grid g21">
+   <div class="card"><div class="hdr"><h3>Anggota perlu pendampingan</h3><div class="sp"></div><input class="search" id="giQ" placeholder="Cari SID atau prodi" value="${esc(g.q)}"></div>
+    <div class="seg" id="giSeg" style="margin-bottom:8px">${['all','Merah','Kuning','Hijau'].map(k=>`<button data-f="${k}" class="${g.filter===k?'on':''}">${k==='all'?'Semua':k} ${k==='all'?'':'('+cnt[k]+')'}</button>`).join('')}</div>
+    <div style="max-height:420px;overflow:auto">${list.slice(0,60).map(x=>{const c=cat(x.imp);const i=g.m.indexOf(x);return `<div class="mem"><div><b>${x.id}</b><div class="small muted">${x.prodi} · ${x.mod}/4 modul</div></div><div><b style="color:${c.c}">${f1(x.imp)}</b></div><div class="hideM"><span class="badge ${c.b}">${c.k}</span></div><div><button class="btn sm ${x.inv?'ghost':''}" data-inv="${i}" ${x.inv?'disabled':''}>${x.inv?'Terkirim':'Undang'}</button></div></div>`}).join('')||'<div class="empty">Tidak ada anggota yang cocok.</div>'}</div>
+    <div class="rowflex" style="margin-top:10px"><button class="btn red sm" id="invAll">Undang semua kategori merah ke kelas pendampingan</button></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h3>Sebaran IMP anggota</h3><p class="hint">Jumlah anggota per rentang skor</p>
+     <svg viewBox="0 0 320 170" width="100%">${bins.map((b,i)=>{const h=b/mx*120;const col=i<4?'#D93A3A':i<7?'#E39B17':'#3A9D4A';return `<rect x="${12+i*30}" y="${135-h}" width="24" height="${h}" rx="4" fill="${col}"><title>${i*10}–${i*10+9}: ${b}</title></rect><text x="${24+i*30}" y="${130-h}" font-size="10" text-anchor="middle" fill="var(--txt)">${b}</text><text x="${24+i*30}" y="152" font-size="9" text-anchor="middle" fill="var(--mut)">${i*10}</text>`}).join('')}</svg></div>
+    <div class="card"><h3>Komposisi kategori</h3>
+     ${['Hijau','Kuning','Merah'].map(k=>`<div style="margin:8px 0"><div class="rowflex small"><span>${k}</span><span style="flex:1"></span><b>${cnt[k]}</b></div><div class="bar"><i style="width:${cnt[k]/g.m.length*100}%;background:${{Hijau:'#3A9D4A',Kuning:'#E39B17',Merah:'#D93A3A'}[k]}"></i></div></div>`).join('')}
+     <button class="btn ghost sm" id="giExport" style="margin-top:8px">Unduh ringkasan agregat (CSV)</button></div>
+   </div>
+  </div>`;
+}
+
+function vSet(){
+  return topbar('Pengaturan','Privasi, tampilan, dan data purwarupa')+
+  `<div class="grid g2">
+   <div class="card"><h3>Persetujuan data</h3><p class="hint">Dasar Pasal 20 UU 27/2022 tentang Pelindungan Data Pribadi</p>
+    ${[['rapor','Menghitung rapor CERMIN dari data C-BEST saya'],['gi','Membagikan kategori dan skor (tanpa nilai rupiah) ke Galeri Investasi kampus'],['ojk','Menyertakan skor anonim saya dalam IMP agregat untuk OJK']].map(([k,l])=>`<label class="rowflex" style="padding:10px 0;border-bottom:1px dashed var(--line)"><span style="flex:1">${l}</span><input type="checkbox" class="tog" data-c="${k}" ${S.consent&&S.consent[k]?'checked':''}></label>`).join('')}
+    <p class="small muted" style="margin-top:10px">Persetujuan bisa ditarik kapan saja. Rapor berhenti dihitung saat persetujuan pertama dimatikan.</p></div>
+   <div class="card"><h3>Tampilan & data</h3>
+    <label class="rowflex" style="padding:10px 0;border-bottom:1px dashed var(--line)"><span style="flex:1">Mode gelap</span><input type="checkbox" class="tog" id="darkTog" ${S.dark?'checked':''}></label>
+    <div class="rowflex" style="margin-top:14px"><button class="btn ghost sm" id="expJson">Ekspor data saya (JSON)</button><button class="btn ghost sm" id="impBtn">Impor</button><input type="file" id="impFile" accept="application/json" hidden></div>
+    <div class="rowflex" style="margin-top:10px"><button class="btn red sm" id="resetAll">Atur ulang purwarupa</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <h3>Tentang CERMIN</h3><p class="small muted">Purwarupa gagasan esai “Siapa Mengukur Keputusan Investor? CERMIN, Rapor Mutu Portofolio KSEI Menuju Literasi Berbasis Perilaku Investor Muda” oleh Muhammad Taufiqul Alim (PKN STAN). Rumus: K = 100(1 − HHI), N = 100(1 − porsi notasi khusus), P = 100(1 − min(perputaran, 4)/4), IMP = rata-rata ketiganya. Semua kode efek dan angka bersifat fiktif.</p></div>
+  </div>`;
+}
+
+/* ================= LESSON MODAL ================= */
+function openLesson(id){
+  const L=LESSONS.find(l=>l.id===id);let step=0,score=0;const total=L.cards.length+L.q.length;
+  const root=document.getElementById('modalRoot');
+  function draw(){
+    let body;
+    if(step<L.cards.length){body=`<div class="small muted">Kartu ${step+1} dari ${L.cards.length}</div><p style="font-size:15px;line-height:1.7;min-height:90px">${esc(L.cards[step])}</p><div class="rowflex"><button class="btn ghost sm" id="lBack" ${step?'':'disabled'}>Kembali</button><span style="flex:1"></span><button class="btn sm" id="lNext">Lanjut</button></div>`}
+    else if(step<total){const q=L.q[step-L.cards.length];body=`<div class="small muted">Kuis ${step-L.cards.length+1} dari ${L.q.length}</div><p style="font-weight:600;font-size:15px">${esc(q.q)}</p>${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}<div id="fb" class="small" style="min-height:20px;margin-top:6px"></div><div class="rowflex"><span style="flex:1"></span><button class="btn sm" id="lNext" disabled>Lanjut</button></div>`}
+    else{const first=!S.done[L.id];if(first){S.done[L.id]=true;S.xp+=30;S.streak[(new Date().getDay()+6)%7]=1;S.notifs.unshift({t:'Lencana baru diraih',d:`Modul “${L.t}” selesai. +30 XP.`,r:false});persist();}
+      body=`<div style="text-align:center;padding:10px 0"><div class="em" style="width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:${L.c};display:grid;place-items:center;color:#fff;font-size:28px;font-weight:700">${L.ic}</div><h2>Modul selesai!</h2><p>Jawaban benar ${score} dari ${L.q.length}.${first?' Kamu mendapat +30 XP dan lencana baru.':''}</p><div class="rowflex" style="justify-content:center"><button class="btn ghost sm" id="lClose">Tutup</button><button class="btn red sm" id="lSim">Terapkan di Simulasi</button></div></div>`}
+    root.innerHTML=`<div class="modalBg" id="mbg"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(L.t)}"><div class="hdr"><div class="em" style="width:36px;height:36px;border-radius:10px;background:${L.c};color:#fff;display:grid;place-items:center;font-weight:700">${L.ic}</div><h2 style="font-size:17px">${esc(L.t)}</h2><div class="sp"></div><button class="x" id="lX" aria-label="Tutup">×</button></div><div class="prog" style="margin-bottom:14px"><i style="width:${Math.min(step,total)/total*100}%"></i></div>${body}</div></div>`;
+    const close=()=>{root.innerHTML='';render()};
+    document.getElementById('lX').onclick=close;
+    document.getElementById('mbg').onclick=e=>{if(e.target.id==='mbg')close()};
+    const nx=document.getElementById('lNext');if(nx)nx.onclick=()=>{step++;draw()};
+    const bk=document.getElementById('lBack');if(bk)bk.onclick=()=>{step--;draw()};
+    const lc=document.getElementById('lClose');if(lc)lc.onclick=close;
+    const ls=document.getElementById('lSim');if(ls)ls.onclick=()=>{root.innerHTML='';S.role='inv';go('sim')};
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=L.q[step-L.cards.length];const i=+b.dataset.o;
+      document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('right')});
+      if(i===q.a){score++;document.getElementById('fb').innerHTML='<span class="up">Tepat!</span>'}else{b.classList.add('wrong');document.getElementById('fb').innerHTML='<span class="dn">Belum tepat. Jawaban yang benar ditandai hijau.</span>'}
+      document.getElementById('lNext').disabled=false});
+  }
+  draw();
+}
+
+/* ================= CONSENT ONBOARDING ================= */
+function onboarding(){
+  const root=document.getElementById('modalRoot');let st=0;
+  const pages=[
+   ()=>`<div class="logo" style="width:52px;height:52px;font-size:24px;color:#fff;margin-bottom:12px">C</div><h2>Selamat datang di CERMIN</h2><p>CERMIN membaca kepemilikan dan transaksi efekmu di C-BEST, lalu memberi rapor mutu portofolio setiap triwulan. Rapor ini bukan rekomendasi beli atau jual, melainkan cermin atas kebiasaan investasimu.</p>
+     <div class="grid g3" style="gap:8px;margin:14px 0">${[['K','Konsentrasi','#15305C'],['N','Notasi khusus','#A31621'],['P','Perputaran','#2F6DB5']].map(([k,n,c])=>`<div style="background:var(--soft);border-radius:12px;padding:10px;text-align:center"><div style="width:32px;height:32px;margin:0 auto 4px;border-radius:9px;background:${c};color:#fff;display:grid;place-items:center;font-weight:700">${k}</div><div class="small">${n}</div></div>`).join('')}</div>`,
+   ()=>`<h2>Persetujuan penggunaan data</h2><p class="small muted">Pilih data yang boleh dipakai. Kamu bisa mengubahnya kapan saja di Pengaturan.</p>
+     ${[['rapor','Hitung rapor CERMIN dari data C-BEST saya',true],['gi','Bagikan kategori dan skor ke Galeri Investasi kampus',false],['ojk','Sertakan skor anonim dalam IMP agregat untuk OJK',false]].map(([k,l,d])=>`<label class="rowflex" style="padding:10px 0;border-bottom:1px dashed var(--line)"><span style="flex:1">${l}${k==='rapor'?' <span class="badge b-n">wajib untuk rapor</span>':''}</span><input type="checkbox" class="tog" data-oc="${k}" ${d?'checked':''}></label>`).join('')}`
+  ];
+  function draw(){
+    root.innerHTML=`<div class="modalBg"><div class="modal" role="dialog" aria-modal="true">${pages[st]()}<div class="rowflex" style="margin-top:14px"><span class="small muted">${st+1}/2</span><span style="flex:1"></span>${st?'<button class="btn ghost sm" id="oB">Kembali</button>':''}<button class="btn ${st?'red':''}" id="oN">${st?'Setuju dan lihat rapor':'Lanjut'}</button></div></div></div>`;
+    document.getElementById('oN').onclick=()=>{if(!st){st=1;draw();return}
+      const c={};document.querySelectorAll('[data-oc]').forEach(x=>c[x.dataset.oc]=x.checked);
+      if(!c.rapor){toast('Rapor hanya bisa dihitung jika persetujuan pertama aktif.');return}
+      S.consent=c;persist();root.innerHTML='';render();toast('Rapor CERMIN siap dilihat.')};
+    const b=document.getElementById('oB');if(b)b.onclick=()=>{st=0;draw()};
+  }
+  draw();
+}
+
+/* ================= NOTIF DRAWER ================= */
+function openDrawer(){
+  const d=document.getElementById('drawer');
+  d.innerHTML=`<div class="hdr"><h3 style="margin:0;color:var(--navy)">Notifikasi</h3><div class="sp"></div><button class="btn ghost sm" id="readAll">Tandai dibaca</button><button class="x" id="dX" aria-label="Tutup">×</button></div>
+   ${S.notifs.length?S.notifs.map(n=>`<div class="notif ${n.r?'':'unread'}"><b>${esc(n.t)}</b><div class="small muted">${esc(n.d)}</div></div>`).join(''):'<div class="empty">Tidak ada notifikasi.</div>'}`;
+  d.classList.add('open');
+  document.getElementById('dX').onclick=()=>d.classList.remove('open');
+  document.getElementById('readAll').onclick=()=>{S.notifs.forEach(n=>n.r=true);persist();openDrawer();render()};
+}
+
+/* ================= RENDER + EVENTS ================= */
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function saveQuarter(){
+  const r=calc(S.hold,S.tx);const used=S.hist.map(h=>h.q);const q=QUARTERS.find(x=>!used.includes(x))||('Rapor '+(S.hist.length+1));
+  S.hist.push({q,imp:+r.imp.toFixed(1),K:r.K,N:r.N,P:r.P});
+  const c=cat(r.imp);S.notifs.unshift({t:`Rapor ${q} tersimpan`,d:`IMP ${f1(r.imp)} (${c.k}).${c.k==='Merah'?' Modul mikro OJK telah dibuka untukmu.':''}`,r:false});
+  persist();toast(`Rapor ${q} tersimpan · IMP ${f1(r.imp)}`);render();
+}
+function render(){
+  document.body.classList.toggle('dark',!!S.dark);
+  if(S.role==='gi'&&!['gi','learn','set'].includes(S.view))S.view='gi';
+  if(S.role==='inv'&&S.view==='gi')S.view='home';
+  renderNav();
+  const m=document.getElementById('main');
+  const V={home:vHome,pf:vPf,sim:vSim,learn:vLearn,hist:vHist,warn:vWarn,gi:vGI,set:vSet}[S.view]||vHome;
+  m.innerHTML=V();
+  bind();
+}
+function bind(){
+  const $=id=>document.getElementById(id);
+  if($('darkBtn'))$('darkBtn').onclick=()=>{S.dark=!S.dark;persist();render()};
+  if($('roleSel'))$('roleSel').onchange=e=>{S.role=e.target.value;S.view=S.role==='gi'?'gi':'home';persist();render()};
+  if($('bellBtn'))$('bellBtn').onclick=openDrawer;
+  if($('saveQ'))$('saveQ').onclick=saveQuarter;
+  if($('saveQ2'))$('saveQ2').onclick=saveQuarter;
+  if($('shareBtn'))$('shareBtn').onclick=()=>window.print();
+  // portfolio
+  document.querySelectorAll('#presetSeg button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==='X'){S.profile='X';persist();render();return}
+    S.profile=p;S.hold=mkHold(p);S.tx=PRESETS[p].tx;S.hist=seedHistory(p);SIM=null;persist();render();toast('Profil '+p+' dimuat · IMP '+f1(calc(S.hold,S.tx).imp))});
+  document.querySelectorAll('td [data-f]').forEach(inp=>{
+    const ev=inp.type==='checkbox'?'change':'change';
+    inp.addEventListener(ev,()=>{const i=+inp.dataset.i,f=inp.dataset.f;
+      S.hold[i][f]=inp.type==='checkbox'?inp.checked:f==='val'?Math.max(0,+inp.value||0):inp.value.toUpperCase().slice(0,6);
+      S.profile='X';SIM=null;persist();render()})});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(S.hold.length<=1){toast('Minimal satu efek.');return}S.hold.splice(+b.dataset.del,1);S.profile='X';SIM=null;persist();render()});
+  if($('addRow'))$('addRow').onclick=()=>{S.hold.push({code:'BARU',val:5e6,notasi:false,syariah:false});S.profile='X';SIM=null;persist();render()};
+  if($('txIn'))$('txIn').onchange=e=>{S.tx=Math.max(0,+e.target.value||0);S.profile='X';SIM=null;persist();render()};
+  // simulation (live update without full rerender for smoothness)
+  document.querySelectorAll('[data-si]').forEach(r=>r.oninput=()=>{SIM.hold[+r.dataset.si].val=+r.value;liveSim(r)});
+  if($('simTx'))$('simTx').oninput=e=>{SIM.tx=+e.target.value;liveSim(e.target)};
+  if($('simReset'))$('simReset').onclick=()=>{SIM=null;render()};
+  if($('simApply'))$('simApply').onclick=()=>{S.hold=SIM.hold.filter(h=>h.val>0).map(h=>({...h}));S.tx=SIM.tx;S.profile='X';SIM=null;persist();toast('Rencana portofolio disimpan. IMP baru '+f1(calc(S.hold,S.tx).imp));go('home')};
+  document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const s=suggestions(SIM.hold,SIM.tx)[+b.dataset.sg];if(s.apply)SIM.hold=s.apply().map(h=>({...h}));if(s.applyTx!=null)SIM.tx=s.applyTx;render();toast('Saran diterapkan di simulasi')});
+  // history
+  if($('goalIn'))$('goalIn').onchange=e=>{S.goal=Math.max(0,Math.min(100,+e.target.value||0));persist();render()};
+  document.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{S.hist.splice(+b.dataset.hdel,1);persist();render()});
+  // warn
+  document.querySelectorAll('[data-w]').forEach(c=>c.onchange=()=>{S.wcheck[c.dataset.w]=c.checked;persist();render()});
+  if($('wReset'))$('wReset').onclick=()=>{S.wcheck={};persist();render()};
+  // GI
+  document.querySelectorAll('#giSeg button').forEach(b=>b.onclick=()=>{GI.filter=b.dataset.f;render()});
+  if($('giQ'))$('giQ').oninput=e=>{GI.q=e.target.value;const pos=e.target.selectionStart;render();const n=$('giQ');n.focus();n.setSelectionRange(pos,pos)};
+  document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{GI.m[+b.dataset.inv].inv=true;render();toast('Undangan pendampingan terkirim')});
+  if($('invAll'))$('invAll').onclick=()=>{let n=0;GI.m.forEach(x=>{if(cat(x.imp).k==='Merah'&&!x.inv){x.inv=true;n++}});render();toast(n?n+' undangan dikirim ke anggota kategori merah':'Semua anggota merah sudah diundang')};
+  if($('giExport'))$('giExport').onclick=()=>{const rows=[['rentang_imp','jumlah_anggota']];const b=Array(10).fill(0);GI.m.forEach(x=>b[Math.min(9,Math.floor(x.imp/10))]++);b.forEach((v,i)=>rows.push([`${i*10}-${i*10+9}`,v]));download('ringkasan_agregat_GI.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv')};
+  // settings
+  document.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{S.consent=S.consent||{};S.consent[c.dataset.c]=c.checked;persist();
+    if(c.dataset.c==='rapor'&&!c.checked){toast('Persetujuan rapor ditarik.');S.consent=null;persist();render();onboarding();}else toast('Persetujuan diperbarui')});
+  if($('darkTog'))$('darkTog').onchange=e=>{S.dark=e.target.checked;persist();render()};
+  if($('expJson'))$('expJson').onclick=()=>download('data_cermin.json',JSON.stringify(S,null,2),'application/json');
+  if($('impBtn'))$('impBtn').onclick=()=>$('impFile').click();
+  if($('impFile'))$('impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.hold))throw 0;S={...DEFAULT(),...d};SIM=null;persist();render();toast('Data berhasil diimpor')}catch(_){toast('Berkas tidak valid')}})};
+  if($('resetAll'))$('resetAll').onclick=()=>{S=DEFAULT();SIM=null;GI=null;persist();render();onboarding()};
+}
+function liveSim(el){
+  // rerender sim but keep the active slider focused
+  const key=el.dataset.si!=null?'[data-si="'+el.dataset.si+'"]':'#simTx';
+  render();const n=document.querySelector(key);if(n)n.focus();
+}
+document.querySelectorAll('.roleSw button').forEach(b=>b.onclick=()=>{S.role=b.dataset.role;S.view=S.role==='gi'?'gi':'home';persist();render();toast(S.role==='gi'?'Masuk sebagai pengelola Galeri Investasi':'Masuk sebagai investor')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('drawer').classList.remove('open');if(document.getElementById('modalRoot').innerHTML&&S.consent){document.getElementById('modalRoot').innerHTML='';render()}}});
+render();
+if(!S.consent)onboarding();
+</script>
+</body>
+</html>
